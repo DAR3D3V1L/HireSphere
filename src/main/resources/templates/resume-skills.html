@@ -11,11 +11,14 @@
     <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css} "/>
     <link rel="stylesheet" type="text/css" media="all" th:href="@{/css/font-awesome.min.css}"/>
     <link rel="stylesheet" href="/css/hiresphere.css" th:href="@{/css/hiresphere.css}">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" th:href="@{/assets/favicon.svg}">
 </head>
 <body class="workspace">
 <div class="container my-4">
     <div class="d-flex align-items-center mb-3">
-        <h2 class="me-3 mb-0">HireSphere</h2>
+        <a class="brand" href="/" th:href="@{/}" aria-label="HireSphere home">
+            <img src="/assets/logo.svg" th:src="@{/assets/logo.svg}" alt="HireSphere" width="165" height="50">
+        </a>
         <a th:href="@{/}" class="btn btn-outline-secondary ms-auto">Home</a>
     </div>
 

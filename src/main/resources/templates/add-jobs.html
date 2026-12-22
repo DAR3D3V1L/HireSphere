@@ -12,17 +12,16 @@
     <title>Job posting</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/css/hiresphere.css" th:href="@{/css/hiresphere.css}">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" th:href="@{/assets/favicon.svg}">
 </head>
 
 <body class="workspace">
 
-<div style="display: flex">
+<div class="posting-layout">
     <div class="col-md-5 Job-portal-register">
-        <div class="logo_left mt-3 pt-4 ms-5 pl-5">
-            <h2 class="logo" style="color: white">
-                HireSphere
-            </h2>
-        </div>
+        <a class="brand" href="/" th:href="@{/}" aria-label="HireSphere home">
+            <img src="/assets/logo.svg" th:src="@{/assets/logo.svg}" alt="HireSphere" width="165" height="50">
+        </a>
     </div>
     <div class="col-md-7 container myForm">
         <form id="job-main-form" th:action="@{/dashboard/addNew}" th:object="${jobPostActivity}" method="post" class="job-add-form">

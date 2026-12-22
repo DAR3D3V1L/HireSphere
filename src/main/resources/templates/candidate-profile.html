@@ -10,7 +10,6 @@
     <link rel="stylesheet" type="text/css" media="all" th:href="@{/css/styles.css}"/>
     <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css} "/>
     <link th:rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}"/>
-    <link rel="icon" type="image/png" th:href="@{/assets/favicon.png}"/>
 
     <style>
         .profile-card {
@@ -71,13 +70,14 @@
         }
     </style>
     <link rel="stylesheet" th:href="@{/css/hiresphere.css}">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" th:href="@{/assets/favicon.svg}">
 </head>
 
 <body class="workspace">
 <header class="navbar navbar-expand-lg navbar-dark">
-    <label class="mt-2 ms-5 font-weight-bold h5">
-        <img th:src="@{/assets/logo.svg}" alt="HireSphere Logo" style="height:40px;"/>
-    </label>
+    <a class="brand" href="/" th:href="@{/}" aria-label="HireSphere home">
+            <img src="/assets/logo.svg" th:src="@{/assets/logo.svg}" alt="HireSphere" width="165" height="50">
+        </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-target="#navbarToggler" aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
     </button>

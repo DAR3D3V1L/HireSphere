@@ -16,14 +16,14 @@
     <link th:rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}"/>
 
     <link rel="stylesheet" href="/css/hiresphere.css" th:href="@{/css/hiresphere.css}">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" th:href="@{/assets/favicon.svg}">
 </head>
 
 <body class="workspace">
 <header class="navbar navbar-expand-lg navbar-dark">
-    <label class="mt-2 ms-5 font-weight-bold h5"
-    ><a href="/">HireSphere</a
-    ></label
-    >
+    <a class="brand" href="/" th:href="@{/}" aria-label="HireSphere home">
+            <img src="/assets/logo.svg" th:src="@{/assets/logo.svg}" alt="HireSphere" width="165" height="50">
+        </a>
     <button
             class="navbar-toggler"
             type="button"

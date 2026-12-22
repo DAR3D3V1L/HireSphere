@@ -5,9 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/css/hiresphere.css" th:href="@{/css/hiresphere.css}">
     <title>Find jobs | HireSphere</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" th:href="@{/assets/favicon.svg}">
 </head>
 <body class="home" th:classappend="${jobPost != null} ? 'results'">
-<nav class="top"><a class="brand" href="/" th:href="@{/}">HireSphere</a>
+<nav class="top"><a class="brand" href="/" th:href="@{/}" aria-label="HireSphere home">
+            <img src="/assets/logo.svg" th:src="@{/assets/logo.svg}" alt="HireSphere" width="165" height="50">
+        </a>
     <a href="/global-search/" th:href="@{/global-search/}">Browse jobs</a>
     <a href="/login" th:href="@{/login}">Log in</a>
     <a class="cta" href="/register" th:href="@{/register}">Sign up</a>

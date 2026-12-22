@@ -5,10 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/css/hiresphere.css" th:href="@{/css/hiresphere.css}">
     <title>Log in | HireSphere</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" th:href="@{/assets/favicon.svg}">
 </head>
 <body class="auth">
     <main>
-        <a class="brand" href="/" th:href="@{/}">HireSphere</a>
+        <a class="brand" href="/" th:href="@{/}" aria-label="HireSphere home">
+            <img src="/assets/logo.svg" th:src="@{/assets/logo.svg}" alt="HireSphere" width="165" height="50">
+        </a>
         <h1>Welcome back</h1>
         <p role="alert" th:if="${param.error != null}">Check your email and password and try again.</p>
         <p role="status" th:if="${param.registered != null}">Account created. Log in to continue.</p>

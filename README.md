@@ -1,4 +1,6 @@
-# HireSphere
+<h1 align="center">
+  <img src="src/main/resources/static/assets/logo.svg" width="280" alt="HireSphere">
+</h1>
 
 Search jobs by title, company, or location, then follow a listing from the recruiter's first post to a candidate's application. HireSphere is a server-rendered job portal built with Java 21, Spring Boot 3, Thymeleaf, and MySQL.
 

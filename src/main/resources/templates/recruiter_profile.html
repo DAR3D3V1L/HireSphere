@@ -9,14 +9,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Profile setup</title>
     <link rel="stylesheet" href="/css/hiresphere.css" th:href="@{/css/hiresphere.css}">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" th:href="@{/assets/favicon.svg}">
 </head>
 
 <body class="workspace">
 <div class="row" style="margin-right:0">
     <div class="col-5 Job-portal-register">
-        <div class="logo_left mt-3 pt-4 ms-5 pl-5">
-            <h2 class="logo" style="color: white">HireSphere </h2>
-        </div>
+        <a class="brand" href="/" th:href="@{/}" aria-label="HireSphere home">
+            <img src="/assets/logo.svg" th:src="@{/assets/logo.svg}" alt="HireSphere" width="165" height="50">
+        </a>
     </div>
     <div class=" col-7">
         <div class="myForm">

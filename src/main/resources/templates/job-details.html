@@ -6,17 +6,17 @@
     <link rel="stylesheet" type="text/css" media="all" th:href="@{/css/font-awesome.min.css}"/>
     <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-    <link rel="icon" type="image/png" th:href="@{/assets/favicon.png}"/>
     <title>Job Details - HireSphere</title>
     <link rel="stylesheet" th:href="@{/css/hiresphere.css}">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" th:href="@{/assets/favicon.svg}">
 </head>
 
 <body class="workspace" th:object="${jobDetails}" style="font-family: 'Montserrat';height: 100%">
 
 <header class="navbar navbar-expand-lg navbar-dark">
-    <label class="mt-2 ms-5 font-weight-bold h5"
-    ><img th:src="@{/assets/logo.svg}" alt="HireSphere Logo" style="height:40px;"/></label
-    >
+    <a class="brand" href="/" th:href="@{/}" aria-label="HireSphere home">
+            <img src="/assets/logo.svg" th:src="@{/assets/logo.svg}" alt="HireSphere" width="165" height="50">
+        </a>
     <button
             class="navbar-toggler"
             type="button"
