@@ -7,6 +7,11 @@ import com.jobportal.services.UsersTypeService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -35,14 +40,43 @@ public class UsersController {
     public String register(Model model) {
         List<UsersType> usersTypes = usersTypeService.getAll();
         model.addAttribute("getAllTypes", usersTypes);
-        model.addAttribute("user", new Users());
+
         return "register";
     }
 
+    public record Registration(@NotBlank @Email @Size(max = 255) String email,
+                               @NotBlank @Size(min = 8) String password,
+                               @NotNull Integer userTypeId) {}
+
     @PostMapping("/register/new")
-    public String userRegistration(@Valid Users users, BindingResult result, Model model) {
-       usersService.addNew(users);
-        return "redirect:/dashboard/";
+    public String userRegistration(@Valid Registration form, BindingResult result, Model model) {
+        UsersType type = usersTypeService.getAll().stream()
+                .filter(role -> form.userTypeId() != null && role.getUserTypeId() == form.userTypeId())
+                .filter(role -> List.of("Recruiter", "Job Seeker").contains(role.getUserTypeName()))
+                .findFirst().orElse(null);
+        model.addAttribute("email", form.email());
+        model.addAttribute("selectedType", form.userTypeId());
+        if (result.hasErrors() || type == null) {
+            model.addAttribute("error", "Enter a valid email, a password of at least 8 characters and an account type.");
+            return register(model);
+        }
+        String duplicate = "This email is already registered. Log in to continue.";
+        if (usersService.emailExists(form.email())) {
+            model.addAttribute("error", duplicate);
+            return register(model);
+        }
+        Users user = new Users();
+        user.setEmail(form.email());
+        user.setPassword(form.password());
+        user.setUserTypeId(type);
+        try {
+            usersService.addNew(user);
+        } catch (DataIntegrityViolationException ex) {
+            if (!usersService.emailExists(form.email())) throw ex;
+            model.addAttribute("error", duplicate);
+            return register(model);
+        }
+        return "redirect:/login?registered";
     }
 
     @GetMapping("/login")

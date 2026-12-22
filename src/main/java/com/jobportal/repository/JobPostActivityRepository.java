@@ -19,4 +19,15 @@ public interface JobPostActivityRepository extends JpaRepository<JobPostActivity
             " where j.posted_by_id = :recruiter " +
             " GROUP By j.job_post_id" ,nativeQuery = true)
     List<IRecruiterJobs> getRecruiterJobs(@Param("recruiter") int recruiter);
+
+    @Query("""
+        select p from JobPostActivity p
+        join fetch p.jobLocationId l
+        join fetch p.jobCompanyId c
+        where locate(lower(:job), lower(concat(p.jobTitle, ' ', c.name))) > 0
+          and locate(lower(:location), lower(concat(coalesce(l.city,''), ' ',
+              coalesce(l.state,''), ' ', coalesce(l.country,'')))) > 0
+        order by p.postedDate desc, p.jobPostId desc
+        """)
+    List<JobPostActivity> search(@Param("job") String job, @Param("location") String location);
 }

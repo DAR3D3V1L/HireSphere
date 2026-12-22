@@ -39,4 +39,8 @@ public class JobPostActivityService {
 
         return jobPostActivityRepository.findById(id).orElseThrow(()->new RuntimeException("Job not found"));
     }
+
+    public List<JobPostActivity> search(String job, String location) {
+        return jobPostActivityRepository.search(job.strip(), location.strip());
+    }
 }

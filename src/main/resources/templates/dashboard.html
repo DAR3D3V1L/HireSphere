@@ -15,21 +15,21 @@
     <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css} "/>
     <link th:rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}"/>
 
+    <link rel="stylesheet" href="/css/hiresphere.css" th:href="@{/css/hiresphere.css}">
 </head>
 
-<body>
+<body class="workspace">
 <header class="navbar navbar-expand-lg navbar-dark">
     <label class="mt-2 ms-5 font-weight-bold h5"
-    ><a href="/">FreshersJobs</a
-    ><span class="logo_com font-weight-bold h5" style="color: white">.com</span
+    ><a href="/">HireSphere</a
     ></label
     >
     <button
             class="navbar-toggler"
             type="button"
-            data-toggle="collapse"
-            data-target="#navbarTogglerDemo02"
-            aria-controls="navbarTogglerDemo02"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarToggler"
+            aria-controls="navbarToggler"
             aria-expanded="false"
             aria-label="Toggle navigation"
     >
@@ -95,6 +95,20 @@
     <div class="sidenav px-5">
     </div>
     <article>
+        <div sec:authorize="hasAuthority('Job Seeker')">
+            <form class="finder" th:action="@{/dashboard/}" action="/dashboard/" role="search">
+    <label>
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+        <input aria-label="Job title or company" placeholder="Job title or company" name="job" th:value="${job}">
+    </label>
+    <label>
+        <svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0q0 4-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <input aria-label="Location" placeholder="City, state or country" name="location" th:value="${location}">
+    </label>
+    <button>Search jobs</button>
+</form>
+        </div>
+        <p th:if="${#lists.isEmpty(jobPost)}">No jobs to show yet.</p>
         <div class="box" sec:authorize="hasAuthority('Recruiter')">
             <h1 class="primary-title">Recruiter Dashboard</h1>
         </div>
@@ -105,10 +119,7 @@
                         th:href="@{/job-details-apply/{id}(id=${jobPost.jobPostId})}"
                         style="text-decoration: none; color: black"
                 >
-                    <div
-                            onclick="window.location=/job-details-apply/{id}(id=${jobPost.jobPostId})"
-                            class="job-row"
-                    >
+                    <div class="job-row">
                         <div class="row">
                             <div class="col-md-4">
                                 <label class="job-title text-left">
@@ -119,18 +130,8 @@
                                             th:text="'('+ @{${jobPost.totalCandidates}}+' Candidates Applied)'"
                                     >(xx candidates applied)</span
                                     >
-                                    <span
-                                            class="title-span"
-                                            sec:authorize="hasAuthority('Job Seeker')"
-                                            th:if="${jobPost.isActive == true}"
-                                    >(Applied)</span
-                                    >
-                                    <span
-                                            class="title-span"
-                                            sec:authorize="hasAuthority('Job Seeker')"
-                                            th:if="${jobPost.isSaved == true}"
-                                    >(Saved)</span
-                                    >
+
+
                                 </label>
                             </div>
                             <div class="col-md-4 text-center">

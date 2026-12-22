@@ -8,11 +8,11 @@
 		<version>3.3.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.DeepakSingh</groupId>
-	<artifactId>jobportal</artifactId>
+	<groupId>com.Devansh</groupId>
+	<artifactId>HireSphere</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>Job Portal</name>
-	<description>Spring Boot 3 Project Job Portal Using Spring MVC, Thymeleaf, Spring Security, JPA, Hibernate and MySQL</description>
+	<name>HireSphere</name>
+	<description>Spring Boot 3 Project HireSphere Using Spring MVC, Thymeleaf, Spring Security, JPA, Hibernate and MySQL</description>
 	<properties>
 		<java.version>21</java.version>
 	</properties>
@@ -96,7 +96,19 @@
 			<artifactId>thymeleaf-extras-springsecurity6</artifactId>
 		</dependency>
 
-	</dependencies>
+		<!-- PDF-only resume text extraction (AI v1). -->
+		<dependency>
+			<groupId>org.apache.pdfbox</groupId>
+			<artifactId>pdfbox</artifactId>
+			<version>2.0.36</version>
+		</dependency>
+
+	    <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
 
 	<build>
 		<plugins>

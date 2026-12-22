@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job Seeker Profile</title>
+
+    <link rel="stylesheet" type="text/css" media="all" th:href="@{/css/styles.css}"/>
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css} "/>
+    <link rel="stylesheet" type="text/css" media="all" th:href="@{/css/font-awesome.min.css}"/>
+    <link rel="stylesheet" href="/css/hiresphere.css" th:href="@{/css/hiresphere.css}">
+</head>
+<body class="workspace">
+<div class="container my-4">
+    <div class="d-flex align-items-center mb-3">
+        <h2 class="me-3 mb-0">HireSphere</h2>
+        <a th:href="@{/}" class="btn btn-outline-secondary ms-auto">Home</a>
+    </div>
+
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+    <div class="row">
+        <div class="col-md-5">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Resume</h5>
+                    <p class="text-muted mb-3">
+                        Upload a PDF to auto-extract skills and work authorization.
+                    </p>
+
+                    <form th:action="@{/job-seeker-profile/upload}" method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <input class="form-control" type="file" name="resume" accept="application/pdf" required />
+                        </div>
+                        <button class="btn btn-primary w-100" type="submit">Upload & Extract</button>
+                    </form>
+
+                    <div class="mt-3">
+                        <div><strong>Current resume:</strong> <span th:text="${profile.resume}">resume.pdf</span></div>
+                        <div th:if="${latestExtraction != null}">
+                            <strong>Latest extraction:</strong>
+                            <span th:text="${latestExtraction.createdAt}">timestamp</span>
+                        </div>
+                        <div th:if="${latestExtraction == null}">
+                            <em>No AI extraction yet.</em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Work Authorization</h5>
+                    <div class="fs-5" th:text="${profile.workAuthorazation ?: 'Unknown'}"></div>
+                    <div class="text-muted mt-2">
+                        Stored from AI as visa type only (e.g. H1B/OPT/None/Unknown).
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Extracted Skills</h5>
+                    <div th:if="${profile.skills == null or #lists.isEmpty(profile.skills)}">
+                        <div class="text-muted">No skills yet. Upload a resume to extract them.</div>
+                    </div>
+                    <div th:if="${profile.skills != null and !#lists.isEmpty(profile.skills)}">
+                        <table class="table table-sm">
+                            <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Level</th>
+                                <th>Years</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="s : ${profile.skills}">
+                                <td th:text="${s.name}">Java</td>
+                                <td th:text="${s.experienceLevel}">intermediate</td>
+                                <td th:text="${s.yearsOfExperience}">3</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+

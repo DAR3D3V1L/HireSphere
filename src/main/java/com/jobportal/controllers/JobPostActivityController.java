@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import org.springframework.web.bind.annotation.RequestParam;
+
 import java.util.Date;
 import java.util.List;
 
@@ -31,7 +33,9 @@ public class JobPostActivityController {
     }
 
     @GetMapping("/dashboard/")
-    public String searchJobs(Model model) {
+    public String searchJobs(Model model,
+            @RequestParam(defaultValue = "") String job,
+            @RequestParam(defaultValue = "") String location) {
 
         Object currentUserProfile = usersService.getCurrentUserProfile();
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -42,12 +46,28 @@ public class JobPostActivityController {
             if(authentication.getAuthorities().contains(new SimpleGrantedAuthority("Recruiter"))){
                 List<RecruiterJobsDto> recruiterJobs = jobPostActivityService.getRecruiterJobs(((RecruiterProfile) currentUserProfile).getUserAccountId());
                 model.addAttribute("jobPost", recruiterJobs);
+            } else {
+                populateSearch(model, job, location);
             }
         }
 
         model.addAttribute("user", currentUserProfile);
 
         return "dashboard";
+    }
+
+    @GetMapping("/global-search/")
+    public String globalSearch(Model model,
+            @RequestParam(defaultValue = "") String job,
+            @RequestParam(defaultValue = "") String location) {
+        populateSearch(model, job, location);
+        return "index";
+    }
+
+    private void populateSearch(Model model, String job, String location) {
+        model.addAttribute("job", job);
+        model.addAttribute("location", location);
+        model.addAttribute("jobPost", jobPostActivityService.search(job, location));
     }
 
     @GetMapping("/dashboard/add")

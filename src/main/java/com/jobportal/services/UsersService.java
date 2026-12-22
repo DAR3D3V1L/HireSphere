@@ -34,13 +34,18 @@ public class UsersService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    public boolean emailExists(String email) {
+        return usersRepository.findByEmail(email).isPresent();
+    }
+
+    @org.springframework.transaction.annotation.Transactional
     public Users addNew(Users users){
         users.setActive(true);
         users.setRegistrationDate(new Date(System.currentTimeMillis()));
         users.setPassword(passwordEncoder.encode(users.getPassword()));
         Users savedUsers = usersRepository.save(users);
-        int userTypeId = users.getUserTypeId().getUserTypeId();
-        if(userTypeId ==1){
+        String role = users.getUserTypeId().getUserTypeName();
+        if ("Recruiter".equals(role)){
             recruiterProfileRepository.save(new RecruiterProfile(savedUsers));
         }
         else{

@@ -1,62 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Job Portal - Home</title>
-    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css} "/>
-    <link rel="stylesheet" type="text/css" media="all" th:href="@{/css/font-awesome.min.css}"/>
-    <link rel="stylesheet" type="text/css" media="all" th:href="@{/css/styles.css}"/>
-    <meta charset="ISO-8859-1">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/hiresphere.css" th:href="@{/css/hiresphere.css}">
+    <title>Find jobs | HireSphere</title>
 </head>
-<body  class="background">
-<nav class="main_div">
-    <div class="logo_left">
-        <label class="logo">
-            FreshersJobs
-        </label>
-        <label class="logo_com">
-            .com
-        </label>
-    </div>
-    <div class="logo_right">
-        <label class="Candidate_login_btn">
-            <a th:href="@{/login}">
-                User Login
-            </a>
-            <a th:href="@{/register}">
-                | Register
-            </a>
-        </label>
-        <label class="Recruiter_login_btn">
-            <a th:href="@{/login}">
-                Recruiter Login
-            </a>
-            <a th:href="@{/register}">
-                | Register
-            </a>
-
-        </label>
-    </div>
+<body class="home" th:classappend="${jobPost != null} ? 'results'">
+<nav class="top"><a class="brand" href="/" th:href="@{/}">HireSphere</a>
+    <a href="/global-search/" th:href="@{/global-search/}">Browse jobs</a>
+    <a href="/login" th:href="@{/login}">Log in</a>
+    <a class="cta" href="/register" th:href="@{/register}">Sign up</a>
 </nav>
-<form th:action="@{/global-search/}">
-    <div class="searchBox">
-        <div class="inner">
-
-            <input type="text" placeholder="Search for a job" name="job" th:value="${job}"/>
-            <input type="text" placeholder="Enter a location" name="location" th:value="${location}"/>
-            <button type="submit"><i class="fa fa-search"></i></button>
-
-        </div>
-    </div>
+<main>
+    <section class="hero">
+        <h1>Find your <em>next role.</em></h1>
+        <p>Explore opportunities by job title, company or location.</p>
+        <form class="finder" th:action="@{/global-search/}" action="/global-search/" role="search">
+    <label>
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+        <input aria-label="Job title or company" placeholder="Job title or company" name="job" th:value="${job}">
+    </label>
+    <label>
+        <svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0q0 4-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <input aria-label="Location" placeholder="City, state or country" name="location" th:value="${location}">
+    </label>
+    <button>Search jobs</button>
 </form>
-<footer>
-    <label class="copy-right">Copyright © Deepak Singh</label>
-</footer>
-
-
-<script type="text/javascript" th:src="@{/webjars/jquery/jquery.min.js}"></script>
-<script type="text/javascript" th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"></script>
-
+        <div class="suggestions">Try
+            <a th:each="term : ${ {'Designer','Engineer','Marketing','Sales'} }"
+               th:href="@{/global-search/(job=${term})}" th:text="${term}"></a>
+        </div>
+    </section>
+    <section class="listings" th:if="${jobPost != null}">
+        <h2 th:text="${#lists.size(jobPost) == 1 ? '1 job found' : #lists.size(jobPost) + ' jobs found'}"></h2>
+        <p th:if="${#lists.isEmpty(jobPost)}">Try a broader search or <a th:href="@{/global-search/}">browse all jobs</a>.</p>
+        <article th:each="post : ${jobPost}">
+            <div>
+                <h3 th:text="${post.jobTitle}"></h3>
+                <span th:text="|${post.jobCompanyId.name} · ${post.jobLocationId.city}, ${post.jobLocationId.state}|"></span>
+                <small th:text="|${post.jobType} · ${post.remote}|"></small>
+            </div>
+            <a th:href="@{/job-details-apply/{id}(id=${post.jobPostId})}">View job →</a>
+        </article>
+    </section>
+</main>
 </body>
 </html>
