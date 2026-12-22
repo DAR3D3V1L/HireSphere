@@ -19,4 +19,3 @@ public interface AiTaskQueueRepository extends JpaRepository<AiTaskQueue, Long> 
     )
     Optional<AiTaskQueue> claimNextPendingForUpdate();
 }
-

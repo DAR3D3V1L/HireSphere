@@ -23,4 +23,3 @@ public class ResumeToSkillsExtractionDto {
         private String evidence; // optional; not persisted in v1
     }
 }
-

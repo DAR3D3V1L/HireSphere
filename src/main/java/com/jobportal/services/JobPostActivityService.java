@@ -36,11 +36,19 @@ public class JobPostActivityService {
         return recruiterJobsDtoList;
     }
     public JobPostActivity getOne(int id) {
+        return jobPostActivityRepository.findById(id).orElseThrow(() -> new RuntimeException("Job not found"));
+    }
 
-        return jobPostActivityRepository.findById(id).orElseThrow(()->new RuntimeException("Job not found"));
+    public void deleteById(int id) {
+        jobPostActivityRepository.deleteById(id);
+    }
+
+    public List<JobPostActivity> getAll() {
+        return jobPostActivityRepository.findAll();
     }
 
     public List<JobPostActivity> search(String job, String location) {
-        return jobPostActivityRepository.search(job.strip(), location.strip());
+        return jobPostActivityRepository.search(job == null ? "" : job.strip(),
+                location == null ? "" : location.strip());
     }
 }

@@ -41,4 +41,3 @@ public class AiTaskService {
         aiTaskQueueRepository.save(task);
     }
 }
-

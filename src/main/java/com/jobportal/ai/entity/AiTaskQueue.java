@@ -58,4 +58,3 @@ public class AiTaskQueue {
     private Instant startedAt;
     private Instant finishedAt;
 }
-

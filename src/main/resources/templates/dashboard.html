@@ -124,6 +124,10 @@
                             <div class="col-md-4">
                                 <label class="job-title text-left">
                                     [[${jobPost.jobTitle}]]
+                                    <span sec:authorize="hasAuthority('Job Seeker')">
+                                        <span th:if="${jobPost.isActive}">Applied</span>
+                                        <span th:if="${jobPost.isSaved}">Saved</span>
+                                    </span>
                                     <span
                                             class="title-span"
                                             sec:authorize="hasAuthority('Recruiter')"
@@ -136,13 +140,13 @@
                             </div>
                             <div class="col-md-4 text-center">
                                 <label
-                                        th:text="${jobPost.jobLocationId.city+', '+ jobPost.jobLocationId.state}"
+                                        th:text="${jobPost.jobLocation.city+', '+ jobPost.jobLocation.state}"
                                 >
                                     City State</label
                                 >
                             </div>
                             <div class="col-md-4 text-right">
-                                <label th:text="@{${jobPost.jobCompanyId.name}}"
+                                <label th:text="@{${jobPost.jobCompany.name}}"
                                 >Recruiter Company Name</label
                                 >
                             </div>

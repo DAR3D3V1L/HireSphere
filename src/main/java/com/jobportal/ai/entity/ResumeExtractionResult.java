@@ -31,4 +31,3 @@ public class ResumeExtractionResult {
     @Column(nullable = false, updatable = false)
     private Instant createdAt = Instant.now();
 }
-

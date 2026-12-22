@@ -10,4 +10,3 @@ import java.util.Optional;
 public interface ResumeExtractionResultRepository extends JpaRepository<ResumeExtractionResult, Long> {
     Optional<ResumeExtractionResult> findFirstByUserAccountIdAndVersionOrderByCreatedAtDesc(Integer userAccountId, String version);
 }
-

@@ -11,4 +11,3 @@ import java.util.List;
 public interface SkillsRepository extends JpaRepository<Skills, Integer> {
     List<Skills> findByJobSeekerProfile(JobSeekerProfile jobSeekerProfile);
 }
-

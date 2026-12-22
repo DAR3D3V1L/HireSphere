@@ -196,4 +196,3 @@ public class AiWorker {
         return name.trim().toLowerCase(Locale.ROOT);
     }
 }
-

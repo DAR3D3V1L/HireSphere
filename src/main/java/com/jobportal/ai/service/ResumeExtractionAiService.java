@@ -94,4 +94,3 @@ Extract the candidate's skills and work authorization signals from the resume te
 
     public record ExtractResult(ResumeToSkillsExtractionDto dto, String rawJsonText) {}
 }
-
